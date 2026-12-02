@@ -2,16 +2,10 @@
 
 import { useEffect, useMemo, useRef } from "react";
 
-export const INFINITE_IMAGE_FIELD_IMAGES = [
-  "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=640&q=80",
-  "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=640&q=80",
-  "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=640&q=80",
-  "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=640&q=80",
-  "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=640&q=80",
-  "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=640&q=80",
-  "https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=640&q=80",
-  "https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=640&q=80",
-];
+export const INFINITE_IMAGE_FIELD_IMAGES = Array.from(
+    { length: 45 },
+    (_, index) => `/prezentare/${index + 1}.jpeg`,
+);
 
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
