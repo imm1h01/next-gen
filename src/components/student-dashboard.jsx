@@ -979,7 +979,10 @@ function CourseCard({ course }) {
 
 function ActiveDashboard({ user, courses, onProfileSave, onSignOut }) {
     const selectedSubjects = useMemo(() => getSelectedSubjects(user?.subjects), [user?.subjects]);
-    const accessibleCourses = Array.isArray(courses) ? courses : [];
+    const accessibleCourses = useMemo(
+        () => (Array.isArray(courses) ? courses : []),
+        [courses]
+    );
     const [openedSubject, setOpenedSubject] = useState(null);
     const coursesBySubject = useMemo(() => {
         const grouped = Object.fromEntries(subjectMeta.map((subject) => [subject.key, []]));

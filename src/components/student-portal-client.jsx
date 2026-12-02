@@ -126,7 +126,6 @@ export default function StudentPortalClient() {
             normalizeStudentStatus(profile?.status) !==
             STUDENT_STATUS.ACTIVE
         ) {
-            setCourseRecords({});
             return undefined;
         }
 
